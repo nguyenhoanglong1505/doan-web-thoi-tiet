@@ -34,9 +34,12 @@ docker compose up --build -d
 Mở `http://localhost:3000` trên máy chủ. Thiết bị khác trong cùng mạng có thể
 mở `http://<địa-chỉ-máy-chủ>:3000`. Cổng MySQL chỉ dùng trong mạng Docker.
 
-Database được giữ trong volume `mysql_data` khi container dừng hoặc được tạo lại.
-Lệnh `docker compose down -v` sẽ xóa volume database và dữ liệu trong đó.
-Schema MySQL được nạp tự động khi volume mới được khởi tạo lần đầu.
+Database được giữ trong volume `mysql_data` và cache thời tiết trên đĩa được
+giữ trong volume `weather_cache` khi container dừng hoặc được tạo lại.
+Lệnh `docker compose down -v` sẽ xóa cả hai volume dữ liệu này.
+Các file SQL trong `Backend/database/` (`schema.sql`, `weatherly-weather.sql`,
+`weatherly-seed.sql`) được nạp tự động theo thứ tự khi volume MySQL mới được
+khởi tạo lần đầu.
 
 React lấy dự báo, tìm kiếm, AQI, lịch sử, radar và bản đồ qua /api/data trên backend. Backend gọi các nguồn dữ liệu và lưu cache trên đĩa tại Backend/.data/weather-cache. Có thể đổi thư mục bằng WEATHER_CACHE_DIR.
 

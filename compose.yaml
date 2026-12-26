@@ -11,6 +11,8 @@ services:
     volumes:
       - mysql_data:/var/lib/mysql
       - ./Backend/database/schema.sql:/docker-entrypoint-initdb.d/01-weatherly-schema.sql:ro
+      - ./Backend/database/weatherly-weather.sql:/docker-entrypoint-initdb.d/02-weatherly-weather.sql:ro
+      - ./Backend/database/weatherly-seed.sql:/docker-entrypoint-initdb.d/03-weatherly-seed.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
       interval: 5s
@@ -31,6 +33,9 @@ services:
       DB_USER: weather_user
       DB_PASSWORD: weather_local_dev
       FRONTEND_ORIGIN: http://localhost:3000
+      WEATHER_CACHE_DIR: /app/Backend/.data/weather-cache
+    volumes:
+      - weather_cache:/app/Backend/.data/weather-cache
     depends_on:
       mysql:
         condition: service_healthy
@@ -45,3 +50,4 @@ services:
 
 volumes:
   mysql_data:
+  weather_cache:
