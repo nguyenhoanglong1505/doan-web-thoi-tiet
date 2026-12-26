@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: weather-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: weather_root_local_dev
+      MYSQL_DATABASE: weather_app
+      MYSQL_USER: weather_user
+      MYSQL_PASSWORD: weather_local_dev
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  mysql_data:

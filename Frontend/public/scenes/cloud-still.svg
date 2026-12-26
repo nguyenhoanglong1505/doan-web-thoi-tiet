@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="scene-cloud" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><style><![CDATA[.sun-rays { opacity: .35 }]]></style>
+              <defs>
+                <linearGradient id="cloudSky" x2="0" y2="1">
+                  <stop stop-color="#354B63"/>
+                  <stop offset=".6" stop-color="#5B738C"/>
+                  <stop offset="1" stop-color="#879CAE"/>
+                </linearGradient>
+                <linearGradient id="cloudMistGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop stop-color="#DCE7F2" stop-opacity=".42"/>
+                  <stop offset="1" stop-color="#DCE7F2" stop-opacity="0"/>
+                </linearGradient>
+              <filter id="cloudSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter></defs>
+              <rect width="1000" height="420" fill="url(#cloudSky)"/>
+              <!-- Back drifting cloud bank -->
+              <g class="cloud-layer-a" fill="#DCE6F0" opacity=".48" filter="url(#cloudSoft)">
+                <ellipse cx="640" cy="118" rx="150" ry="38"/>
+                <ellipse cx="760" cy="104" rx="125" ry="44"/>
+                <ellipse cx="865" cy="134" rx="120" ry="34"/>
+              </g>
+              <!-- Mid drifting cloud bank -->
+              <g class="cloud-layer-c" fill="#C9D6E3" opacity=".4" filter="url(#cloudSoft)">
+                <ellipse cx="320" cy="162" rx="165" ry="36"/>
+                <ellipse cx="475" cy="148" rx="140" ry="40"/>
+                <ellipse cx="145" cy="128" rx="130" ry="32"/>
+              </g>
+              <!-- Foreground softer moving cloud puffs -->
+              <g class="cloud-layer-b" fill="#E8F0F8" opacity=".32" filter="url(#cloudSoft)">
+                <ellipse cx="520" cy="84" rx="115" ry="26"/>
+                <ellipse cx="610" cy="76" rx="80" ry="24"/>
+                <ellipse cx="895" cy="176" rx="110" ry="22"/>
+              </g>
+              <!-- Subtle cool breeze lines -->
+              <g fill="none" stroke="#E4EEF7" stroke-width="1.6" stroke-linecap="round">
+                <path class="wind-line" d="M260 198 Q340 190 420 198" opacity=".34"/>
+                <path class="wind-line w2" d="M480 156 Q565 148 650 156" opacity=".3"/>
+                <path class="wind-line w3" d="M360 232 Q430 226 500 232" opacity=".28"/>
+              </g>
+              <path d="M0 296 140 242 260 288 370 226 490 288 640 232 780 284 910 224 1000 264V420H0Z" fill="#465E70"/>
+              <!-- Moving valley mist over hills -->
+              <g class="cloud-mist" fill="url(#cloudMistGrad)">
+                <ellipse cx="280" cy="316" rx="260" ry="42"/>
+                <ellipse cx="740" cy="306" rx="280" ry="46"/>
+              </g>
+              <path d="M0 350 Q190 314 380 356T760 344T1000 352V420H0Z" fill="#2F4657"/>
+              <path d="M0 384 Q210 356 405 384T800 376T1000 388V420H0Z" fill="#1F3342"/>
+            </svg>

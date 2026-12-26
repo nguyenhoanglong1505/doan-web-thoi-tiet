@@ -1,0 +1,60 @@
+:root {
+  color-scheme: light;
+  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  color: #182a3c;
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --bg: #eef3f8;
+  --surface: #fff;
+  --surface-alt: #f3f7fb;
+  --sidebar: #f8fbff;
+  --text: #162231;
+  --muted: #526275;
+  --line: #d4dee8;
+  --accent: #1b6ec2;
+  --accent-soft: #e4f0ff;
+  --shadow: 0 4px 16px rgba(35, 64, 96, .045);
+  font-variant-numeric: tabular-nums;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-alt: #1c2128;
+  --sidebar: #010409;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --line: #2b323b;
+  --accent: #58a6ff;
+  --accent-soft: #142438;
+  --shadow: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .45; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+h1, h2, h3, p { margin: 0; }
+a { color: var(--accent); }
+:root, body, .app-shell, .sidebar, .topbar, .panel, .metric, .nav-item, .icon-button,
+.search-field, .search-dropdown, .pill, .quick-cities button, .chart-tabs button,
+.secondary, .setting-row, .side-bottom, .side-avatar, .metric-top, .metric-top i,
+.side-air, .theme-options button, .theme-setting,
+.status-line, .chart-tooltip, .map-credit, .nowcast-grid div,
+.page-heading p, .breadcrumb, .side-caption, .side-bottom small,
+.metric small, .hour-item, .hour-item > span, .hour-item small,
+.daily-card small, .daily-card > span, .temp-range span, .tip, .footnote {
+  transition: background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  .scene-layer { background-image: var(--scene-still) !important; }
+  .storm-effects, .heat-effect { display: none; }
+}

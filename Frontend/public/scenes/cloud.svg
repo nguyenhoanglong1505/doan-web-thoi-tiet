@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="scene-cloud" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><style><![CDATA[.scene-night .star-twinkle { animation: starTwinkle 3.2s ease-in-out infinite; }
+.scene-night .star-twinkle.s2 { animation-delay: -1.1s; animation-duration: 4.1s; }
+.scene-night .star-twinkle.s3 { animation-delay: -2.2s; animation-duration: 2.7s; }
+.scene-night .night-cloud { animation: cloudDriftSlow 30s ease-in-out infinite alternate; }
+.scene-night .moon-glow { transform-box: fill-box; transform-origin: center; animation: sunHaloPulse 5.2s ease-in-out infinite; }
+.scene-storm .storm-clouds-back { animation: cloudDriftMid 18s ease-in-out infinite alternate; }
+.scene-storm .storm-clouds-front { animation: cloudDriftFast 11s ease-in-out infinite alternate; }
+.scene-cloud .cloud-layer-a { animation: cloudDriftSlow 26s ease-in-out infinite alternate; }
+.scene-cloud .cloud-layer-b { animation: cloudDriftFast 18s ease-in-out infinite alternate; }
+.scene-cloud .cloud-layer-c { animation: cloudDriftMid 22s ease-in-out infinite alternate; }
+.scene-cloud .cloud-mist { animation: mistFloat 14s ease-in-out infinite alternate; }
+.scene-cloud .wind-line { animation: windSweep 6.5s linear infinite; }
+.scene-cloud .wind-line.w2 { animation-delay: -2.2s; animation-duration: 7.8s; }
+.scene-cloud .wind-line.w3 { animation-delay: -4.1s; animation-duration: 5.9s; }
+.scene-sun .sun-rays {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sunRaySpin 58s linear infinite, sunRayGlow 4.5s ease-in-out infinite;
+}
+.scene-sun .sun-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sunHaloPulse 4.2s ease-in-out infinite;
+}
+.scene-sun .sun-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sunRingBreath 3.6s ease-in-out infinite;
+}
+.scene-sun .morning-mist {
+  animation: mistFloat 12s ease-in-out infinite alternate;
+}
+.scene-sun .mote {
+  animation: moteRise 7s ease-in-out infinite;
+}
+.scene-sun .mote.m2 { animation-delay: -2.3s; animation-duration: 8.5s; }
+.scene-sun .mote.m3 { animation-delay: -4.6s; animation-duration: 6.4s; }
+.scene-sun .mote.m4 { animation-delay: -1.1s; animation-duration: 9.2s; }
+.scene-sun .bird-flock {
+  animation: birdGlide 24s linear infinite;
+}
+.scene-sun .sky-wisp {
+  animation: cloudDriftMid 28s ease-in-out infinite alternate;
+}
+@keyframes sunRaySpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes sunRayGlow {
+  0%, 100% { opacity: 0.28; }
+  50% { opacity: 0.58; }
+}
+@keyframes sunHaloPulse {
+  0%, 100% { transform: scale(0.95); opacity: 0.72; }
+  50% { transform: scale(1.09); opacity: 1; }
+}
+@keyframes sunRingBreath {
+  0%, 100% { transform: scale(0.94); opacity: 0.35; }
+  50% { transform: scale(1.14); opacity: 0.68; }
+}
+@keyframes cloudDriftSlow {
+  0% { transform: translateX(-28px); }
+  100% { transform: translateX(34px); }
+}
+@keyframes cloudDriftMid {
+  0% { transform: translateX(24px); }
+  100% { transform: translateX(-38px); }
+}
+@keyframes cloudDriftFast {
+  0% { transform: translateX(-48px); }
+  100% { transform: translateX(52px); }
+}
+@keyframes mistFloat {
+  0% { transform: translate(-18px, 4px); opacity: 0.32; }
+  100% { transform: translate(22px, -6px); opacity: 0.58; }
+}
+@keyframes windSweep {
+  0% { transform: translateX(-180px); opacity: 0; }
+  18% { opacity: 0.38; }
+  82% { opacity: 0.34; }
+  100% { transform: translateX(320px); opacity: 0; }
+}
+@keyframes moteRise {
+  0%, 100% { transform: translate(0, 8px); opacity: 0; }
+  25% { opacity: 0.75; }
+  70% { opacity: 0.55; }
+  90% { transform: translate(18px, -26px); opacity: 0; }
+}
+@keyframes birdGlide {
+  0% { transform: translate(-140px, 10px); opacity: 0; }
+  10% { opacity: 0.55; }
+  85% { opacity: 0.5; }
+  100% { transform: translate(520px, -18px); opacity: 0; }
+}
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 0.95; transform: scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }]]></style>
+              <defs>
+                <linearGradient id="cloudSky" x2="0" y2="1">
+                  <stop stop-color="#354B63"/>
+                  <stop offset=".6" stop-color="#5B738C"/>
+                  <stop offset="1" stop-color="#879CAE"/>
+                </linearGradient>
+                <linearGradient id="cloudMistGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop stop-color="#DCE7F2" stop-opacity=".42"/>
+                  <stop offset="1" stop-color="#DCE7F2" stop-opacity="0"/>
+                </linearGradient>
+              <filter id="cloudSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter></defs>
+              <rect width="1000" height="420" fill="url(#cloudSky)"/>
+              <!-- Back drifting cloud bank -->
+              <g class="cloud-layer-a" fill="#DCE6F0" opacity=".48" filter="url(#cloudSoft)">
+                <ellipse cx="640" cy="118" rx="150" ry="38"/>
+                <ellipse cx="760" cy="104" rx="125" ry="44"/>
+                <ellipse cx="865" cy="134" rx="120" ry="34"/>
+              </g>
+              <!-- Mid drifting cloud bank -->
+              <g class="cloud-layer-c" fill="#C9D6E3" opacity=".4" filter="url(#cloudSoft)">
+                <ellipse cx="320" cy="162" rx="165" ry="36"/>
+                <ellipse cx="475" cy="148" rx="140" ry="40"/>
+                <ellipse cx="145" cy="128" rx="130" ry="32"/>
+              </g>
+              <!-- Foreground softer moving cloud puffs -->
+              <g class="cloud-layer-b" fill="#E8F0F8" opacity=".32" filter="url(#cloudSoft)">
+                <ellipse cx="520" cy="84" rx="115" ry="26"/>
+                <ellipse cx="610" cy="76" rx="80" ry="24"/>
+                <ellipse cx="895" cy="176" rx="110" ry="22"/>
+              </g>
+              <!-- Subtle cool breeze lines -->
+              <g fill="none" stroke="#E4EEF7" stroke-width="1.6" stroke-linecap="round">
+                <path class="wind-line" d="M260 198 Q340 190 420 198" opacity=".34"/>
+                <path class="wind-line w2" d="M480 156 Q565 148 650 156" opacity=".3"/>
+                <path class="wind-line w3" d="M360 232 Q430 226 500 232" opacity=".28"/>
+              </g>
+              <path d="M0 296 140 242 260 288 370 226 490 288 640 232 780 284 910 224 1000 264V420H0Z" fill="#465E70"/>
+              <!-- Moving valley mist over hills -->
+              <g class="cloud-mist" fill="url(#cloudMistGrad)">
+                <ellipse cx="280" cy="316" rx="260" ry="42"/>
+                <ellipse cx="740" cy="306" rx="280" ry="46"/>
+              </g>
+              <path d="M0 350 Q190 314 380 356T760 344T1000 352V420H0Z" fill="#2F4657"/>
+              <path d="M0 384 Q210 356 405 384T800 376T1000 388V420H0Z" fill="#1F3342"/>
+            </svg>

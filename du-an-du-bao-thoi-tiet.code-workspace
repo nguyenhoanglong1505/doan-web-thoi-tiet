@@ -1,0 +1,13 @@
+{
+  "folders": [
+    {
+      "path": "Backend",
+      "name": "Backend (Node.js)"
+    },
+    {
+      "path": "Frontend",
+      "name": "Frontend (React.js)"
+    }
+  ],
+  "settings": {}
+}
