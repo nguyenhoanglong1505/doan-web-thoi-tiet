@@ -22,6 +22,22 @@ npm run dev
 
 Mở địa chỉ Vite hiển thị trong terminal. Vite chuyển các yêu cầu /api đến Node.js ở cổng 3000. Có thể đổi địa chỉ bằng biến WEATHER_BACKEND_URL.
 
+## Chạy chung bằng Docker
+
+Docker Compose chạy MySQL, Backend và Frontend trong cùng một stack. Các thiết bị
+truy cập cùng địa chỉ của máy chủ sẽ dùng chung Backend và database.
+
+~~~powershell
+docker compose up --build -d
+~~~
+
+Mở `http://localhost:3000` trên máy chủ. Thiết bị khác trong cùng mạng có thể
+mở `http://<địa-chỉ-máy-chủ>:3000`. Cổng MySQL chỉ dùng trong mạng Docker.
+
+Database được giữ trong volume `mysql_data` khi container dừng hoặc được tạo lại.
+Lệnh `docker compose down -v` sẽ xóa volume database và dữ liệu trong đó.
+Schema MySQL được nạp tự động khi volume mới được khởi tạo lần đầu.
+
 React lấy dự báo, tìm kiếm, AQI, lịch sử, radar và bản đồ qua /api/data trên backend. Backend gọi các nguồn dữ liệu và lưu cache trên đĩa tại Backend/.data/weather-cache. Có thể đổi thư mục bằng WEATHER_CACHE_DIR.
 
 Cache tồn tại sau khi khởi động lại Node.js. Khi nguồn tạm gián đoạn, backend có thể trả bản đã lưu trong thời hạn cho phép. Trình duyệt vẫn giữ bản sao gần nhất để xem offline.
